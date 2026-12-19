@@ -8,7 +8,7 @@
   LINK_CHECKOUT   OK: https://ggcheckout.app/checkout/v5/p6c8he5q2WwP0OMQwiSM90 (todos os CTAs).
                    Os UTMs da URL são repassados sozinhos pelo JS.
   DIAS_GARANTIA   OK: 7 dias (hero, oferta, garantia, FAQ, CTA final)
-  [PIXEL_ID]       ID do Pixel da Meta (2 lugares: <script> no <head> e <noscript> no <body>)
+  PIXEL_ID        OK: 2298741374025258 (<script> no fim do <head> e <noscript> no início do <body>)
   URL_DO_SITE     OK: https://1kelvynvinicios-svg.github.io/xixi-no-lugar-certo (canonical e Open Graph)
   VALOR_PIXEL     OK: 19.90 no <script> do final da página (eventos do Pixel)
   DEPOIMENTOS      Não há seção de depoimentos. Só crie uma com depoimentos REAIS e autorizados.
@@ -50,12 +50,6 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Reenie+Beanie&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Reenie+Beanie&display=swap"></noscript>
 
-<!-- Meta Pixel (base). Troque [PIXEL_ID]. -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','[PIXEL_ID]');
-fbq('track','PageView');
-</script>
 <!--
   API DE CONVERSÕES (CAPI): NÃO cole o token de acesso neste arquivo.
   Tudo o que está aqui fica público para qualquer visitante. O token vai no SERVIDOR:
@@ -288,9 +282,16 @@ section{padding:40px 0}
   .js .reveal{opacity:1;transform:none}
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2298741374025258');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body class="has-sticky">
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=[PIXEL_ID]&ev=PageView&noscript=1" alt=""></noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2298741374025258&ev=PageView&noscript=1" alt=""></noscript>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- Ícones SVG (originais, simples) -->
@@ -637,16 +638,7 @@ section{padding:40px 0}
       Object.keys(keep).forEach(function(k){ u.searchParams.set(k, keep[k]); });
       a.href = u.toString();
     } catch(e){}
-    /* InitiateCheckout em todo clique de CTA, antes de redirecionar */
-    a.addEventListener('click', function(ev){
-      fb('track', 'InitiateCheckout',
-        { content_name: NOME, content_category: a.getAttribute('data-cta'), value: VALOR, currency: MOEDA },
-        { eventID: eid('ic') });
-      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
-      ev.preventDefault();
-      var href = a.href;
-      setTimeout(function(){ location.href = href; }, 300);
-    });
+    /* InitiateCheckout: disparado pelo script único logo abaixo (delegação de eventos) */
   });
 
   /* ViewContent: uma vez, quando a oferta aparece */
@@ -704,6 +696,35 @@ section{padding:40px 0}
       res.hidden = true; i = 0; hits = []; show(steps[0]);
     });
   }
+})();
+</script>
+<script>
+/* Meta Pixel: InitiateCheckout em qualquer link para o checkout (href com "ggcheckout").
+   Um único listener no documento; no máximo 1 disparo a cada 2 s; não impede nem atrasa a navegação.
+   O eventID servirá para deduplicar com a API de Conversões. Purchase NÃO é disparado aqui (fica no GG Checkout). */
+(function(){
+  var ultimo = 0;
+  function idUnico(){
+    try { if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID(); } catch(e){}
+    return Date.now() + '-' + Math.random().toString(36).slice(2);
+  }
+  document.addEventListener('click', function(e){
+    var alvo = e.target && e.target.closest ? e.target.closest('a[href*="ggcheckout"]') : null;
+    if (!alvo) return;
+    var agora = Date.now();
+    if (agora - ultimo < 2000) return;
+    ultimo = agora;
+    if (typeof window.fbq !== 'function') return;
+    try {
+      fbq('track', 'InitiateCheckout', {
+        value: 19.90,
+        currency: 'BRL',
+        content_name: 'Xixi no Lugar Certo em 7 Dias',
+        content_type: 'product',
+        num_items: 1
+      }, { eventID: idUnico() });
+    } catch(err){}
+  }, true);
 })();
 </script>
 </body>
