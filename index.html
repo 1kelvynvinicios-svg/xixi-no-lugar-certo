@@ -11,7 +11,7 @@
   PIXEL_ID        OK: 2298741374025258 (<script> no fim do <head> e <noscript> no início do <body>)
   URL_DO_SITE     OK: https://1kelvynvinicios-svg.github.io/xixi-no-lugar-certo (canonical e Open Graph)
   VALOR_PIXEL     OK: 19.90 no <script> do final da página (eventos do Pixel)
-  DEPOIMENTOS      Não há seção de depoimentos. Só crie uma com depoimentos REAIS e autorizados.
+  DEPOIMENTOS      Seção id="depoimentos", logo antes da oferta. Fotos 256x256 em img/: alexandre, adriana, dayane, vanessa (.webp). Só depoimentos REAIS e autorizados.
   LINKS LEGAIS     Rodapé: href de "Política de Privacidade" e "Termos de Uso" (hoje: #privacidade e #termos)
 
   IMAGENS (pasta /img). Se trocar alguma, mantenha as medidas ou ajuste width/height nas <img>:
@@ -194,6 +194,19 @@ section{padding:40px 0}
 .fit h3{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:18px}
 .yes .ic{color:var(--teal)}
 .no .ic{color:var(--cta)}
+
+/* Depoimentos */
+.depos{display:grid;gap:12px;margin-top:16px}
+.depo{margin:0}
+.depo-who{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.depo-who img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.depo-who strong{font-size:18px;line-height:1.2}
+.depo blockquote{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.depo-note{font-size:15px;color:var(--muted);text-align:center;margin:14px 0 0}
+@media (min-width:600px){
+  .depos{grid-template-columns:1fr 1fr}
+  .depo:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+}
 
 /* Oferta = O que você recebe */
 .offer{background:#fff;border-radius:var(--r-lg);box-shadow:0 20px 50px -20px rgba(38,70,83,.35);border:2px solid var(--sage);padding:24px 18px;text-align:center}
@@ -499,6 +512,32 @@ fbq('track', 'PageView');
       <figure><img src="img/preview-checklist.webp" width="680" height="962" loading="lazy" decoding="async" alt="Imprimível checklist dos 7 dias"><figcaption>Checklist dos 7 dias</figcaption></figure>
     </div>
     <p class="swipe">Arraste para o lado para ver mais</p>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section id="depoimentos" aria-labelledby="h-depo" style="padding-top:0">
+  <div class="wrap reveal">
+    <h2 id="h-depo">Quem já aplicou o guia</h2>
+    <div class="depos">
+      <figure class="card depo">
+        <figcaption class="depo-who"><img src="img/alexandre.webp" width="64" height="64" loading="lazy" decoding="async" alt="Foto de Alexandre"><strong>Alexandre</strong></figcaption>
+        <blockquote>"Eu tentei de tudo que vi no YouTube e nada resolvia, o bendito continuava fazendo xixi fora do lugar. Peguei esse e-book porque tava baratinho e não tinha nada a perder. A explicação é muito simples, sem enrolação, e deu pra aplicar no mesmo dia. Hoje em dia quase nem tem mais acidente aqui em casa."</blockquote>
+      </figure>
+      <figure class="card depo">
+        <figcaption class="depo-who"><img src="img/adriana.webp" width="64" height="64" loading="lazy" decoding="async" alt="Foto de Adriana"><strong>Adriana</strong></figcaption>
+        <blockquote>"Fui seguindo as dicas do guia e a Pithere, minha buldogue francesa, já tá fazendo xixi no lugar certinho. Fiquei muito satisfeita, valeu a pena mesmo!"</blockquote>
+      </figure>
+      <figure class="card depo">
+        <figcaption class="depo-who"><img src="img/dayane.webp" width="64" height="64" loading="lazy" decoding="async" alt="Foto de Dayane"><strong>Dayane</strong></figcaption>
+        <blockquote>"Meu cachorro tava mijando no sofá e no tapete da sala todo santo dia, eu já tava perdendo a paciência. Seguindo o passo a passo do livro ele aprendeu rapidinho onde é o lugar certo. Vale muito a pena"</blockquote>
+      </figure>
+      <figure class="card depo">
+        <figcaption class="depo-who"><img src="img/vanessa.webp" width="64" height="64" loading="lazy" decoding="async" alt="Foto de Vanessa"><strong>Vanessa</strong></figcaption>
+        <blockquote>"Fazia 2 MESES que meu shi tzu fazia xixi em todo lugar MENOS no tapete<br>comecei a seguir esse ebook e na primeira semana ele já tava acertando sozinho. hoje? ZERO erros<br>e o melhor sem bronca, sem estresse. só amor e método"</blockquote>
+      </figure>
+    </div>
+    <p class="depo-note">Relatos individuais. O tempo de aprendizado varia de cachorro para cachorro.</p>
   </div>
 </section>
 
