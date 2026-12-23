@@ -4,15 +4,17 @@
   XIXI NO LUGAR CERTO EM 7 DIAS · Página de vendas (index.html único)
 
   PLACEHOLDERS PARA SUBSTITUIR (use "Localizar e substituir tudo"):
-  PRECO           OK: R$ 19,90 (hero, oferta e barra fixa). Pagamento só à vista: Pix ou cartão.
+  PRECO           OK: R$ 29,90 (hero, oferta e barra fixa). Pagamento só à vista: Pix ou cartão.
   LINK_CHECKOUT   OK: https://ggcheckout.app/checkout/v5/p6c8he5q2WwP0OMQwiSM90 (todos os CTAs).
                    Os UTMs da URL são repassados sozinhos pelo JS.
   DIAS_GARANTIA   OK: 7 dias (hero, oferta, garantia, FAQ, CTA final)
   PIXEL_ID        OK: 2298741374025258 (<script> no fim do <head> e <noscript> no início do <body>)
   URL_DO_SITE     OK: https://1kelvynvinicios-svg.github.io/xixi-no-lugar-certo (canonical e Open Graph)
-  VALOR_PIXEL     OK: 19.90 no <script> do final da página (eventos do Pixel)
+  VALOR_PIXEL     OK: 29.90 no <script> do final da página (eventos do Pixel)
   DEPOIMENTOS      Seção id="depoimentos", logo antes da oferta. Fotos 256x256 em img/: alexandre, adriana, dayane, vanessa (.webp). Só depoimentos REAIS e autorizados.
-  LINKS LEGAIS     Rodapé: href de "Política de Privacidade" e "Termos de Uso" (hoje: #privacidade e #termos)
+  LINKS LEGAIS     Rodapé: privacidade.html e termos.html (páginas próprias, sem Pixel).
+  A PREENCHER     EMAIL_DE_SUPORTE (rodapé e as duas páginas) e RESPONSAVEL_PELOS_DADOS (privacidade.html e termos.html).
+                   Não publique enquanto esses dois nomes aparecerem no projeto.
 
   IMAGENS (pasta /img). Se trocar alguma, mantenha as medidas ou ajuste width/height nas <img>:
   capa-ebook.webp ................ 600 x 900
@@ -208,6 +210,31 @@ section{padding:40px 0}
   .depo:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
 }
 
+/* Destaque do título que pode quebrar linha no celular */
+.hand-solta{white-space:normal}
+/* Título mais longo: no computador, 44px mantém o botão visível sem rolar */
+@media (min-width:600px){.hero h1{font-size:44px}}
+
+/* As 5 causas (abaixo do mini-teste) */
+.causes{margin-top:24px}
+.causes h3{margin-bottom:0}
+.causes .profiles{margin-bottom:0}
+
+/* Cada cão tem seu ritmo */
+.ritmo h2{display:flex;align-items:center;gap:10px;font-size:clamp(22px,2vw + 14px,30px);margin-bottom:8px}
+.ritmo h2 .ic{color:var(--cta);width:26px;height:26px}
+
+/* Bônus e preço da oferta */
+.bonus{background:var(--sage);border-radius:1.5rem;padding:14px 16px 2px;margin:0 0 18px;text-align:left}
+.bonus-t{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:700;font-size:17px;color:var(--petrol);margin:0 0 10px}
+.bonus-t span{font-weight:600;font-size:15px;color:var(--muted)}
+.bonus-t .ic{color:var(--teal)}
+.bonus .inc{margin-bottom:12px}
+.price-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:0 0 16px}
+.price-row .price{margin:0}
+.price-row .price-sub{margin:0;text-align:left;line-height:1.35}
+.site-foot .mail a{overflow-wrap:anywhere}
+
 /* Oferta = O que você recebe */
 .offer{background:#fff;border-radius:var(--r-lg);box-shadow:0 20px 50px -20px rgba(38,70,83,.35);border:2px solid var(--sage);padding:24px 18px;text-align:center}
 .offer-head{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;text-align:left;margin-bottom:16px}
@@ -277,7 +304,7 @@ section{padding:40px 0}
   .eyebrow{margin-bottom:10px;padding:5px 12px}
   .hero h1{font-size:30px;margin-bottom:8px}
   .hero .lead{font-size:17px;line-height:1.5;margin-bottom:12px}
-  .hero-row{grid-template-columns:84px 1fr;gap:14px}
+  .hero-row{grid-template-columns:140px 1fr;gap:14px}
   .ticks{gap:5px}
   .ticks li{font-size:15px}
   .hero .btn-wrap{margin-top:14px}
@@ -318,6 +345,7 @@ fbq('track', 'PageView');
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17.2v.1"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4.5" rx="1"/><path d="M5 13v7.5h14V13M12 8.5v12M12 8.5C10.5 5 6.5 4.6 6.5 6.8 6.5 8.5 9.5 8.5 12 8.5zM12 8.5c1.5-3.5 5.5-3.9 5.5-1.7 0 1.7-3 1.7-5.5 1.7z"/></symbol>
   <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M8 12h8"/></symbol>
 </svg>
 
@@ -339,8 +367,8 @@ fbq('track', 'PageView');
   <span class="blob b2" aria-hidden="true"></span>
   <div class="wrap">
     <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg> Seu cachorro faz xixi no lugar errado?</p>
-    <h1 id="h-hero">Em 7 dias ele pode aprender o lugar certo, <span class="hand">sem bronca</span> e sem castigo.</h1>
-    <p class="lead">Um plano dia a dia, com teste de diagnóstico, para filhotes e adultos. Baseado no que a ciência do comportamento animal recomenda hoje.</p>
+    <h1 id="h-hero">Descubra por que seu cachorro faz xixi no lugar errado e siga o plano de 7&nbsp;dias <span class="hand hand-solta">certo para <span class="nw">o caso dele</span></span></h1>
+    <p class="lead">Um teste de 10 perguntas mostra a causa mais provável. Depois, é um passo por dia, sem bronca, para filhotes e adultos.</p>
 
     <div class="hero-row">
       <div class="mock">
@@ -356,7 +384,7 @@ fbq('track', 'PageView');
     </div>
 
     <div class="btn-wrap">
-      <p class="hero-price"><strong>R$ 19,90</strong> · <span class="nw">Pix ou cartão</span> · <span class="nw">Garantia de 7 dias</span></p>
+      <p class="hero-price"><strong>R$ 29,90</strong> · <span class="nw">Pix ou cartão</span> · <span class="nw">Garantia de 7 dias</span></p>
       <a class="btn" href="https://ggcheckout.app/checkout/v5/p6c8he5q2WwP0OMQwiSM90" data-cta="hero">Quero o plano de 7 dias <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="micro">Acesso imediato no seu e-mail</p>
     </div>
@@ -379,45 +407,7 @@ fbq('track', 'PageView');
   </div>
 </section>
 
-<!-- ============ VIRADA DE CRENÇA ============ -->
-<section aria-labelledby="h-crenca" style="padding-top:0;padding-bottom:28px">
-  <div class="wrap">
-    <div class="panel sage reveal tight">
-      <h2 id="h-crenca">Não é teimosia. E bronca piora.</h2>
-      <p>Seu cão não faz xixi errado para provocar você. Ele só ainda não entendeu onde é o lugar certo.</p>
-      <p>Quando leva bronca, ele não liga a bronca ao lugar, e sim a você ver o xixi. Aí aprende a esconder: atrás do sofá, no quarto, quando você sai. Parece teimosia. É medo.</p>
-      <p style="margin:0">Se você já fez isso, tudo bem. Dá para recomeçar hoje.</p>
-
-      <aside class="sci" aria-label="O que a ciência diz">
-        <p class="sci-t"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>O que a ciência diz</p>
-        <p><strong>Horowitz (2009).</strong> Num experimento, os cães fizeram mais "cara de culpa" quando o tutor deu bronca, tivessem eles feito algo errado ou não. A expressão é reação à bronca, não sinal de que ele "sabe que errou".</p>
-      </aside>
-
-      <div class="btn-wrap center">
-        <a class="btn" href="https://ggcheckout.app/checkout/v5/p6c8he5q2WwP0OMQwiSM90" data-cta="crenca">Quero ensinar sem bronca <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ OS 5 PERFIS (compacto) ============ -->
-<section aria-labelledby="h-mec">
-  <div class="wrap reveal">
-    <h2 id="h-mec">Primeiro, descubra <span class="hand">por que</span> seu cão erra.</h2>
-    <p>Xixi no lugar errado não tem uma causa só, e cada causa pede um ajuste diferente. Por isso o guia começa com um teste de 10 perguntas. Ele mostra qual destes 5 perfis combina mais com seu cão:</p>
-
-    <div class="profiles">
-      <div class="prof pA"><span class="l">A</span><p><strong>Falta de rotina.</strong> Ainda não sabe onde nem quando. O caso mais comum.</p></div>
-      <div class="prof pB"><span class="l">B</span><p><strong>Marcação de território.</strong> Pouco xixi, em pontos altos: pé de mesa, porta, sofá.</p></div>
-      <div class="prof pC"><span class="l">C</span><p><strong>Excitação ou submissão.</strong> Escapa quando você chega, na festa ou com voz alta.</p></div>
-      <div class="prof pD"><span class="l">D</span><p><strong>Medo ou ansiedade.</strong> Erra mais quando fica sozinho ou inseguro.</p></div>
-      <div class="prof pE"><span class="l">E</span><p><strong>Possível problema de saúde.</strong> Sinais que pedem veterinário antes de qualquer treino. O guia mostra quais são.</p></div>
-    </div>
-    <p style="margin:0">Com o perfil em mãos, você segue os 7 dias com os ajustes certos para o seu cão. Sem chute.</p>
-  </div>
-</section>
-
-<!-- ============ MINI-QUIZ ============ -->
+<!-- ============ MINI-QUIZ + AS 5 CAUSAS ============ -->
 <section aria-labelledby="h-quiz" style="padding-top:0">
   <div class="wrap">
     <div class="panel lav reveal">
@@ -448,9 +438,41 @@ fbq('track', 'PageView');
           <p class="q-again muted">Não é bem isso? <button type="button" class="linkbtn" id="q-reset">Refazer o teste</button></p>
           <div class="q-alert"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
             <span><strong>Atenção:</strong> se ele faz xixi muitas vezes e pouco de cada vez, bebe água demais, tem sangue na urina, sente dor ou voltou a errar de repente, fale com um veterinário antes. Esse é o perfil E.</span></div>
-          <p>O guia tem o plano completo e os ajustes para esse perfil.</p>
+          <p><strong>O teste completo, com 10 perguntas, está no guia.</strong> O guia tem o plano completo e os ajustes para esse perfil.</p>
           <a class="btn" href="https://ggcheckout.app/checkout/v5/p6c8he5q2WwP0OMQwiSM90" data-cta="quiz">Quero o plano para o meu cão <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
+      </div>
+    </div>
+
+    <div class="causes reveal">
+      <h3 id="h-causas">O teste completo do guia separa 5 causas</h3>
+      <div class="profiles">
+        <div class="prof pA"><span class="l">A</span><p><strong>Falta de rotina</strong></p></div>
+        <div class="prof pB"><span class="l">B</span><p><strong>Marcação de território</strong></p></div>
+        <div class="prof pC"><span class="l">C</span><p><strong>Excitação ou submissão</strong></p></div>
+        <div class="prof pD"><span class="l">D</span><p><strong>Medo ou ansiedade</strong></p></div>
+        <div class="prof pE"><span class="l">E</span><p><strong>Possível problema de saúde</strong></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIRADA DE CRENÇA ============ -->
+<section aria-labelledby="h-crenca" style="padding-top:0;padding-bottom:28px">
+  <div class="wrap">
+    <div class="panel sage reveal tight">
+      <h2 id="h-crenca">Não é teimosia. E bronca piora.</h2>
+      <p>Seu cão não faz xixi errado para provocar você. Ele só ainda não entendeu onde é o lugar certo.</p>
+      <p>Quando leva bronca, ele não liga a bronca ao lugar, e sim a você ver o xixi. Aí aprende a esconder: atrás do sofá, no quarto, quando você sai. Parece teimosia. É medo.</p>
+      <p style="margin:0">Se você já fez isso, tudo bem. Dá para recomeçar hoje.</p>
+
+      <aside class="sci" aria-label="O que a ciência diz">
+        <p class="sci-t"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>O que a ciência diz</p>
+        <p><strong>Horowitz (2009).</strong> Num experimento, os cães fizeram mais "cara de culpa" quando o tutor deu bronca, tivessem eles feito algo errado ou não. A expressão é reação à bronca, não sinal de que ele "sabe que errou".</p>
+      </aside>
+
+      <div class="btn-wrap center">
+        <a class="btn" href="https://ggcheckout.app/checkout/v5/p6c8he5q2WwP0OMQwiSM90" data-cta="crenca">Quero ensinar sem bronca <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -474,8 +496,16 @@ fbq('track', 'PageView');
       <li><strong>Dia 6 · Todo mundo participa</strong><span>Todos da casa fazendo do mesmo jeito.</span></li>
       <li><strong>Dia 7 · Consolidar e medir</strong><span>Comparar com o Dia 1 e ajustar o que falta.</span></li>
     </ol>
+  </div>
+</section>
 
-    <p class="muted" style="margin:12px 0 0;font-size:15.5px">Muitos cães acertam bem nesse prazo. Outros precisam de 1 a 3 semanas a mais, e está tudo bem. O guia mostra como seguir.</p>
+<!-- ============ CADA CÃO TEM SEU RITMO ============ -->
+<section aria-labelledby="h-ritmo" style="padding-top:0">
+  <div class="wrap">
+    <div class="panel peach reveal tight ritmo">
+      <h2 id="h-ritmo"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>Cada cão tem seu ritmo</h2>
+      <p style="margin:0">O plano dura 7 dias, mas o tempo de aprendizado varia. Raças diferentes têm comportamentos e costumes diferentes, e a idade, o porte e a história do seu cão também contam. Alguns pegam o jeito na primeira semana. Outros precisam de 1 a 3 semanas a mais. O Plano B de cada dia mostra como continuar.</p>
+    </div>
   </div>
 </section>
 
@@ -550,17 +580,27 @@ fbq('track', 'PageView');
         <h2 id="h-oferta" style="margin:0">O que você recebe</h2>
       </div>
       <ul class="inc">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>E-book de 71 páginas, formato A5, para ler no celular</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Teste de diagnóstico com 10 perguntas e 5 perfis</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>E-book de 71 páginas, formato A5, para ler no celular</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Plano de 7 dias com Plano B diário</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Os 10 erros que pioram o xixi</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solução dos problemas mais comuns, inclusive cão adulto adotado</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Rotinas modelo para quem fica em casa e para quem trabalha fora</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>4 imprimíveis: Combinado da Família, tabela de horários, checklist e diário para o veterinário</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Acesso imediato por e-mail</li>
       </ul>
-      <p class="price">R$ 19,90</p>
-      <p class="price-sub">Pagamento único · Pix ou cartão</p>
+      <div class="bonus">
+        <p class="bonus-t"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Bônus incluídos <span>· 4 imprimíveis</span></p>
+        <ul class="inc">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Combinado da Família</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tabela de horários</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Checklist dos 7 dias</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Diário para o veterinário</li>
+        </ul>
+      </div>
+      <div class="price-row">
+        <p class="price">R$ 29,90</p>
+        <p class="price-sub">Pagamento único.<br>Acesso por e-mail.<br>Garantia de 7 dias.</p>
+      </div>
       <a class="btn" href="https://ggcheckout.app/checkout/v5/p6c8he5q2WwP0OMQwiSM90" data-cta="oferta">Quero o guia completo <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="micro">Garantia incondicional de 7 dias. Não gostou? Devolvemos 100% do seu dinheiro.</p>
       <p class="micro">Você recebe o acesso no e-mail logo após a confirmação do pagamento.</p>
@@ -593,6 +633,8 @@ fbq('track', 'PageView');
     <details><summary>Funciona com cão adulto?</summary><div>
       <p>Sim. Cães aprendem em qualquer idade. O adulto às vezes leva um pouco mais de tempo, porque já tem um hábito antigo.</p>
       <p>O guia tem uma parte só para cão adulto e adotado.</p></div></details>
+    <details><summary>Funciona para a raça do meu cachorro?</summary><div>
+      <p>O plano serve para qualquer raça, inclusive vira-lata, porque se baseia em rotina e recompensa. O que muda é o ritmo: cada raça tem seus costumes, e você ajusta o plano ao seu cão.</p></div></details>
     <details><summary>E se meu cão for medroso?</summary><div>
       <p>Esse é o perfil D do teste. Um plano sem bronca é o mais indicado para ele.</p>
       <p>O guia mostra como ir mais devagar e dar segurança. Se o medo for muito forte, procure um veterinário.</p></div></details>
@@ -606,8 +648,7 @@ fbq('track', 'PageView');
     <details><summary>Como recebo?</summary><div>
       <p>Por e-mail, logo depois da confirmação do pagamento. No Pix e no cartão, a liberação costuma ser imediata.</p></div></details>
     <details><summary>E se não funcionar?</summary><div>
-      <p>Muitos cães acertam bem em 7 dias. Outros precisam de 1 a 3 semanas a mais. Cada dia tem um Plano B para quando algo não sai como esperado.</p>
-      <p>E você tem 7 dias de garantia. Se não gostar, pede o reembolso pela plataforma.</p></div></details>
+      <p>O ritmo varia de raça para raça e de cão para cão, e alguns precisam de 1 a 3 semanas a mais. O Plano B de cada dia mostra o que ajustar. E, se você não gostar do guia, pode pedir o reembolso de 100% em até 7 dias após a compra.</p></div></details>
     <details><summary>Isso substitui o veterinário?</summary><div>
       <p>Não. O guia é educativo. Se seu cão tiver sinais de problema de saúde, procure um veterinário primeiro. O teste ajuda você a identificar esses sinais.</p></div></details>
   </div>
@@ -635,21 +676,22 @@ fbq('track', 'PageView');
   <div class="wrap">
     <p><strong>Xixi no Lugar Certo em 7 Dias</strong></p>
     <p>Este produto é educativo e não substitui a avaliação de um médico-veterinário. Resultados variam de cão para cão.</p>
-    <p><a href="#privacidade">Política de Privacidade</a> · <a href="#termos">Termos de Uso</a></p>
+    <p class="mail">Suporte: <a href="mailto:EMAIL_DE_SUPORTE">EMAIL_DE_SUPORTE</a></p>
+    <p><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a></p>
     <p class="legal">Este site não faz parte do site do Facebook ou do Facebook Inc. Além disso, este site NÃO é endossado pelo Facebook de forma alguma. FACEBOOK é uma marca registrada da FACEBOOK, Inc.</p>
   </div>
 </footer>
 
 <!-- ============ BARRA FIXA (celular) ============ -->
 <div class="sticky" id="sticky">
-  <p class="s-txt" style="margin:0"><b>R$ 19,90</b>Pix ou cartão</p>
+  <p class="s-txt" style="margin:0"><b>R$ 29,90</b>Pix ou cartão</p>
   <a class="btn" href="https://ggcheckout.app/checkout/v5/p6c8he5q2WwP0OMQwiSM90" data-cta="barra-fixa">Quero o plano</a>
 </div>
 
 <script>
 (function(){
   /* VALOR_PIXEL: preço em número para os eventos do Pixel */
-  var VALOR = 19.90, MOEDA = 'BRL', NOME = 'Xixi no Lugar Certo em 7 Dias';
+  var VALOR = 29.90, MOEDA = 'BRL', NOME = 'Xixi no Lugar Certo em 7 Dias';
   var d = document, w = window, IO = 'IntersectionObserver' in w;
   d.documentElement.className += ' js';
 
@@ -756,7 +798,7 @@ fbq('track', 'PageView');
     if (typeof window.fbq !== 'function') return;
     try {
       fbq('track', 'InitiateCheckout', {
-        value: 19.90,
+        value: 29.90,
         currency: 'BRL',
         content_name: 'Xixi no Lugar Certo em 7 Dias',
         content_type: 'product',
